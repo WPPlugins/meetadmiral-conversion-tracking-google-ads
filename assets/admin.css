@@ -1,0 +1,527 @@
+/*
+ * Settings → Conversion Tracking.
+ *
+ * Admiral's own tokens, copied from apps/web/src/app/globals.css so the screen
+ * belongs to the same product as the dashboard. Everything is local: no font
+ * or image is fetched from anywhere, which is both a wordpress.org rule and
+ * the reason this screen renders on a site with no outbound network.
+ *
+ * Scoped to .admiral-ctga so nothing here can leak into the rest of wp-admin.
+ */
+
+.admiral-ctga {
+	--adm-bg: #fafaf9;
+	--adm-panel: #ffffff;
+	--adm-panel-2: #fff6f1;
+	--adm-border: #e7e5e2;
+	--adm-border-soft: #f0eeec;
+	--adm-text: #13233a;
+	--adm-text-dim: #475569;
+	--adm-text-faint: #607086;
+	--adm-accent: #c2410c;
+	--adm-accent-vivid: #ea580c;
+	--adm-accent-soft: #a33509;
+	--adm-on-accent: #ffffff;
+	--adm-a5: rgba(234, 88, 12, 0.05);
+	--adm-a12: rgba(234, 88, 12, 0.12);
+	--adm-a25: rgba(234, 88, 12, 0.25);
+	--adm-ok: #047857;
+	--adm-warn: #13233a;
+	--adm-crit: #dc2626;
+	--adm-radius: 10px;
+	--adm-elev-1: 0 1px 2px rgba(19, 35, 58, 0.06), 0 0 0 1px rgba(19, 35, 58, 0.05);
+
+	max-width: 1180px;
+	margin-right: 20px;
+	color: var(--adm-text);
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+/* wp-admin puts a 10px top margin on .wrap h1; this screen supplies its own
+   header, so the stock one is removed rather than fought with. */
+.admiral-ctga * {
+	box-sizing: border-box;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────── */
+
+.admiral-ctga__head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 18px 0 16px;
+	border-bottom: 1px solid var(--adm-border);
+	margin-bottom: 20px;
+}
+
+.admiral-ctga__mark {
+	flex: 0 0 auto;
+	width: 34px;
+	height: 34px;
+}
+
+.admiral-ctga__titles h1 {
+	margin: 0;
+	padding: 0;
+	font-size: 19px;
+	font-weight: 650;
+	line-height: 1.25;
+	color: var(--adm-text);
+}
+
+.admiral-ctga__titles p {
+	margin: 2px 0 0;
+	color: var(--adm-text-faint);
+	font-size: 12.5px;
+}
+
+/* ── Two-column shell ────────────────────────────────────────────────── */
+
+.admiral-ctga__cols {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 320px;
+	gap: 22px;
+	align-items: start;
+}
+
+@media (max-width: 960px) {
+	.admiral-ctga__cols {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ── Cards ───────────────────────────────────────────────────────────── */
+
+.admiral-ctga__card {
+	background: var(--adm-panel);
+	border: 1px solid var(--adm-border);
+	border-radius: var(--adm-radius);
+	box-shadow: var(--adm-elev-1);
+	padding: 18px 20px 20px;
+	margin-bottom: 18px;
+}
+
+.admiral-ctga__card > h2 {
+	margin: 0 0 3px;
+	padding: 0;
+	font-size: 15px;
+	font-weight: 650;
+	color: var(--adm-text);
+	display: flex;
+	align-items: baseline;
+	gap: 9px;
+}
+
+.admiral-ctga__step {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: var(--adm-a12);
+	color: var(--adm-accent);
+	font-size: 11px;
+	font-weight: 700;
+	align-self: center;
+}
+
+.admiral-ctga__lede {
+	margin: 0 0 16px;
+	color: var(--adm-text-dim);
+	font-size: 13px;
+	max-width: 68ch;
+}
+
+/* ── Fields ──────────────────────────────────────────────────────────── */
+
+.admiral-ctga__field {
+	margin-bottom: 18px;
+}
+
+.admiral-ctga__field:last-child {
+	margin-bottom: 0;
+}
+
+.admiral-ctga__field > label,
+.admiral-ctga__legend {
+	display: block;
+	font-weight: 600;
+	font-size: 13px;
+	margin-bottom: 5px;
+	color: var(--adm-text);
+	padding: 0;
+}
+
+.admiral-ctga input[type="text"],
+.admiral-ctga input[type="url"],
+.admiral-ctga textarea,
+.admiral-ctga select {
+	width: 100%;
+	max-width: 420px;
+	background: var(--adm-panel);
+	border: 1px solid var(--adm-border);
+	border-radius: 8px;
+	padding: 8px 11px;
+	font-size: 14px;
+	color: var(--adm-text);
+	box-shadow: none;
+	min-height: 38px;
+	transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.admiral-ctga textarea {
+	max-width: 560px;
+	min-height: 92px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.admiral-ctga input[type="text"]:focus,
+.admiral-ctga input[type="url"]:focus,
+.admiral-ctga textarea:focus,
+.admiral-ctga select:focus {
+	border-color: var(--adm-accent);
+	box-shadow: 0 0 0 3px var(--adm-a12);
+	outline: 2px solid transparent; /* keeps a visible ring in forced-colours mode */
+	outline-offset: 1px;
+}
+
+/* wp-admin's own select styling is overridden above, and with it the arrow
+   that tells you it is a menu. Put one back rather than leaving a control
+   that looks like a text box and is not one. */
+.admiral-ctga select {
+	appearance: none;
+	-webkit-appearance: none;
+	padding-right: 34px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%2357534e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 12px center;
+	background-size: 11px 7px;
+}
+
+/* Sentences and place names, not paths: the monospace above is for the
+   thank-you page list, where every character matters. */
+.admiral-ctga textarea.admiral-ctga--prose {
+	font-family: inherit;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.admiral-ctga input.admiral-ctga--mono {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	letter-spacing: 0.01em;
+}
+
+.admiral-ctga__hint {
+	margin: 6px 0 0;
+	color: var(--adm-text-faint);
+	font-size: 12.5px;
+	max-width: 68ch;
+}
+
+.admiral-ctga__hint code {
+	background: var(--adm-a5);
+	border: 1px solid var(--adm-border-soft);
+	border-radius: 4px;
+	padding: 1px 5px;
+	font-size: 12px;
+	color: var(--adm-accent);
+}
+
+/* ── Inline validation ───────────────────────────────────────────────── */
+
+.admiral-ctga__error {
+	display: flex;
+	gap: 7px;
+	align-items: flex-start;
+	margin: 7px 0 0;
+	padding: 8px 11px;
+	border-radius: 7px;
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+	color: #991b1b;
+	font-size: 12.5px;
+	max-width: 560px;
+}
+
+/* `display: flex` above out-ranks the browser's own [hidden] rule, which
+   would leave the live checker's error box permanently on screen. Putting it
+   back is not optional: the JavaScript hides this element by setting .hidden
+   and has no other way to. */
+.admiral-ctga__error[hidden] {
+	display: none;
+}
+
+.admiral-ctga__error svg {
+	flex: 0 0 auto;
+	margin-top: 2px;
+}
+
+/* The live checker's own error paragraph draws its icon here rather than
+   assigning markup from JavaScript. Encoded inline, so nothing is fetched. */
+.admiral-ctga__error:not(:has(svg))::before {
+	content: "";
+	flex: 0 0 auto;
+	width: 15px;
+	height: 15px;
+	margin-top: 2px;
+	background: no-repeat center/15px 15px
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5 15 14H1L8 1.5Z' fill='none' stroke='%23991b1b' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M8 6.2v3.4' stroke='%23991b1b' stroke-width='1.4' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='11.6' r='.9' fill='%23991b1b'/%3E%3C/svg%3E");
+}
+
+.admiral-ctga input[aria-invalid="true"] {
+	border-color: var(--adm-crit);
+}
+
+.admiral-ctga input[aria-invalid="true"]:focus {
+	box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+/* ── Check list ──────────────────────────────────────────────────────── */
+
+.admiral-ctga__checks {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0;
+	border: 0;
+	padding: 0;
+}
+
+.admiral-ctga__check {
+	display: flex;
+	align-items: flex-start;
+	gap: 9px;
+	padding: 8px 10px;
+	border-radius: 8px;
+	border: 1px solid transparent;
+	cursor: pointer;
+	font-size: 13.5px;
+}
+
+.admiral-ctga__check:hover {
+	background: var(--adm-a5);
+	border-color: var(--adm-border-soft);
+}
+
+.admiral-ctga__check input[type="checkbox"] {
+	margin: 2px 0 0;
+	flex: 0 0 auto;
+}
+
+.admiral-ctga__check span small {
+	display: block;
+	color: var(--adm-text-faint);
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+/* ── Status panel ────────────────────────────────────────────────────── */
+
+.admiral-ctga__status {
+	position: sticky;
+	top: 46px;
+	background: var(--adm-panel);
+	border: 1px solid var(--adm-border);
+	border-radius: var(--adm-radius);
+	box-shadow: var(--adm-elev-1);
+	overflow: hidden;
+}
+
+.admiral-ctga__status h2 {
+	margin: 0;
+	padding: 13px 16px;
+	font-size: 13px;
+	font-weight: 650;
+	background: var(--adm-panel-2);
+	border-bottom: 1px solid var(--adm-border);
+	color: var(--adm-text);
+}
+
+.admiral-ctga__statusbody {
+	padding: 14px 16px 16px;
+}
+
+.admiral-ctga__line {
+	display: flex;
+	gap: 9px;
+	align-items: flex-start;
+	font-size: 12.5px;
+	line-height: 1.5;
+	margin-bottom: 11px;
+	color: var(--adm-text-dim);
+}
+
+.admiral-ctga__line:last-child {
+	margin-bottom: 0;
+}
+
+.admiral-ctga__dot {
+	flex: 0 0 auto;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	margin-top: 5px;
+	background: var(--adm-text-faint);
+}
+
+.admiral-ctga__dot--ok {
+	background: var(--adm-ok);
+}
+
+.admiral-ctga__dot--warn {
+	background: var(--adm-warn);
+}
+
+.admiral-ctga__dot--note {
+	background: var(--adm-accent-vivid);
+}
+
+.admiral-ctga__sendto {
+	margin-top: 14px;
+	padding-top: 13px;
+	border-top: 1px solid var(--adm-border-soft);
+}
+
+.admiral-ctga__sendto strong {
+	display: block;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.07em;
+	color: var(--adm-text-faint);
+	font-weight: 600;
+	margin-bottom: 5px;
+}
+
+.admiral-ctga__sendto code {
+	display: block;
+	word-break: break-all;
+	background: var(--adm-bg);
+	border: 1px solid var(--adm-border);
+	border-radius: 6px;
+	padding: 7px 9px;
+	font-size: 11.5px;
+	color: var(--adm-text);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.admiral-ctga__triggers {
+	margin: 9px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.admiral-ctga__triggers li {
+	display: flex;
+	gap: 7px;
+	align-items: flex-start;
+	font-size: 12.5px;
+	color: var(--adm-text-dim);
+	margin-bottom: 4px;
+}
+
+.admiral-ctga__triggers li::before {
+	content: "";
+	flex: 0 0 auto;
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: var(--adm-accent-vivid);
+	margin-top: 7px;
+}
+
+.admiral-ctga__none {
+	font-size: 12.5px;
+	color: var(--adm-warn);
+}
+
+/* ── Footer actions ──────────────────────────────────────────────────── */
+
+.admiral-ctga__actions {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 4px 0 24px;
+}
+
+.admiral-ctga .admiral-ctga__save {
+	background: var(--adm-accent);
+	border: 1px solid var(--adm-accent);
+	color: var(--adm-on-accent);
+	border-radius: 8px;
+	padding: 9px 20px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+	box-shadow: none;
+	text-shadow: none;
+	min-height: 40px;
+}
+
+.admiral-ctga .admiral-ctga__save:hover,
+.admiral-ctga .admiral-ctga__save:focus {
+	background: var(--adm-accent-soft);
+	border-color: var(--adm-accent-soft);
+	color: var(--adm-on-accent);
+}
+
+.admiral-ctga .admiral-ctga__save:focus {
+	box-shadow: 0 0 0 3px var(--adm-a25);
+	outline: 2px solid transparent;
+}
+
+.admiral-ctga__foot {
+	color: var(--adm-text-faint);
+	font-size: 12.5px;
+	border-top: 1px solid var(--adm-border);
+	padding-top: 14px;
+	max-width: 80ch;
+}
+
+.admiral-ctga__foot a {
+	color: var(--adm-accent);
+}
+
+/* WordPress renders its own notices above .wrap content; these are the
+   plugin's own, styled to match the cards rather than the admin chrome. */
+.admiral-ctga__notice {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	border-radius: var(--adm-radius);
+	padding: 12px 15px;
+	margin-bottom: 18px;
+	font-size: 13px;
+	border: 1px solid;
+}
+
+.admiral-ctga__notice--saved {
+	background: #ecfdf5;
+	border-color: #a7f3d0;
+	color: #065f46;
+}
+
+.admiral-ctga__notice--error {
+	background: #fef2f2;
+	border-color: #fecaca;
+	color: #991b1b;
+}
+
+.admiral-ctga__notice svg {
+	flex: 0 0 auto;
+	margin-top: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.admiral-ctga input[type="text"],
+	.admiral-ctga input[type="url"],
+	.admiral-ctga textarea,
+	.admiral-ctga select {
+		transition: none;
+	}
+}
