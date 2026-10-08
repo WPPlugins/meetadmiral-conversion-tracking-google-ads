@@ -243,7 +243,7 @@ function admiral_ctga_render_status( $settings ) {
 				<div class="admiral-ctga__sendto">
 					<strong><?php echo esc_html__( 'When', 'meetadmiral-conversion-tracking-google-ads' ); ?></strong>
 					<?php if ( empty( $triggers ) ) : ?>
-						<p class="admiral-ctga__none"><?php echo esc_html__( 'Nothing yet — pick a trigger.', 'meetadmiral-conversion-tracking-google-ads' ); ?></p>
+						<p class="admiral-ctga__none"><?php echo esc_html__( 'Nothing yet. Pick a trigger.', 'meetadmiral-conversion-tracking-google-ads' ); ?></p>
 					<?php else : ?>
 						<ul class="admiral-ctga__triggers">
 							<?php foreach ( $triggers as $trigger ) : ?>
@@ -385,7 +385,7 @@ function admiral_ctga_render_page() {
 								echo esc_textarea( implode( "\n", (array) $settings['thank_you_paths'] ) );
 							?></textarea>
 							<p class="admiral-ctga__hint" id="admiral-ctga-paths-hint">
-								<?php echo esc_html__( 'One per line, up to ten. Your thank-you or confirmation page — a page somebody only ever sees once they have actually got in touch. You can paste the full address; only the path is kept.', 'meetadmiral-conversion-tracking-google-ads' ); ?>
+								<?php echo esc_html__( 'One per line, up to ten. Your thank-you or confirmation page: a page somebody only ever sees once they have actually got in touch. You can paste the full address; only the path is kept.', 'meetadmiral-conversion-tracking-google-ads' ); ?>
 							</p>
 						</div>
 
@@ -438,7 +438,7 @@ function admiral_ctga_render_page() {
 									<?php echo esc_html__( 'Always', 'meetadmiral-conversion-tracking-google-ads' ); ?>
 								</option>
 								<option value="no" <?php selected( 'no', $settings['load_google_tag'] ); ?>>
-									<?php echo esc_html__( 'Never — something else already loads it', 'meetadmiral-conversion-tracking-google-ads' ); ?>
+									<?php echo esc_html__( 'Never (something else already loads it)', 'meetadmiral-conversion-tracking-google-ads' ); ?>
 								</option>
 							</select>
 							<p class="admiral-ctga__hint" id="admiral-ctga-load-hint">
@@ -457,7 +457,7 @@ function admiral_ctga_render_page() {
 						<?php
 						printf(
 							/* translators: %s: a link to Admiral. */
-							esc_html__( 'This plugin is free and works on its own. It is built by the team behind %s, which runs Google and Meta ads for small businesses — it can set this screen up for you and check from the outside that the tag really is on your page.', 'meetadmiral-conversion-tracking-google-ads' ),
+							esc_html__( 'This plugin is free and works on its own. It is built by the team behind %s, software that finds what a Google or Meta ad account is wasting and proposes fixes you approve. It can set this screen up for you and check from the outside that the tag really is on your page.', 'meetadmiral-conversion-tracking-google-ads' ),
 							'<a href="https://meetadmiral.com/wordpress" target="_blank" rel="noopener noreferrer">Admiral</a>'
 						);
 						?>

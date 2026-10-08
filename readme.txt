@@ -4,24 +4,24 @@ Tags: google ads, conversion tracking, gtag, ppc
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Report Google Ads conversions from WordPress — thank-you pages, phone taps, WhatsApp taps and Contact Form 7. No code, no tag manager.
+Report Google Ads conversions from WordPress: thank-you pages, phone taps, WhatsApp taps and Contact Form 7. No code, no tag manager.
 
 == Description ==
 
 If you advertise on Google Ads and you cannot see which clicks turned into
 enquiries, Google is guessing on your behalf. Conversion tracking is what
-stops the guessing — and it is two pieces: the Google tag on your site, and a
+stops the guessing, and it is two pieces: the Google tag on your site, and a
 line of code on the moment somebody actually gets in touch.
 
 Most plugins do the first piece. This one does both.
 
 **What it does**
 
-* Loads the Google tag for your Google Ads account — but only if nothing else
+* Loads the Google tag for your Google Ads account, but only if nothing else
   on your site is already loading one.
 * Reports a conversion when somebody reaches your thank-you page.
 * Reports a conversion when somebody taps a phone number on your site.
@@ -35,25 +35,26 @@ Most plugins do the first piece. This one does both.
 Two Google tags for the same account count every enquiry twice, which is
 worse than having none at all. On its default setting this plugin looks for
 Site Kit by Google and for other plugins that load the Google tag, and steps
-aside when it finds one — still reporting your conversion, without adding a
-second tag. It cannot see a tag that a plugin or your theme prints straight
+aside when it finds one (still reporting your conversion, without adding a
+second tag). It cannot see a tag that a plugin or your theme prints straight
 into the page, so if you know you have one, set "Load the Google tag" to
 "Never" and this plugin will only report the conversion.
 
 **Plain settings, no account required**
 
 Two boxes and a few tick-boxes on one screen under Settings. There is nothing
-to sign up for, no key to paste, and the plugin never contacts us — see
+to sign up for, no key to paste, and the plugin never contacts us. See
 "External services" below for the only outside connection it makes, which is
 Google's own tag.
 
 **Built by the team behind Admiral**
 
-Admiral (meetadmiral.com) runs Google and Meta ads for small businesses. It
-finds what a Google Ads account is wasting money on, proposes the fix, and
-keeps a receipt you can undo. It can set this plugin up for you and then
-check, from the outside, that the tag really is on your page — but the plugin
-is free, complete, and works perfectly well on its own.
+Admiral (meetadmiral.com) is software for the people who run Google and Meta
+ads. It reads your ad accounts, shows where the money went and what needs
+attention, and proposes fixes you approve, with a receipt and an undo where
+Google or Meta allows one. It can also set this plugin up for you and check,
+from the outside, that the tag really is on your page. The plugin itself is
+free, complete and works on its own.
 
 == Installation ==
 
@@ -77,7 +78,7 @@ values this plugin asks for.
 
 = I already use Site Kit by Google. Do I need this? =
 
-Site Kit puts the Google tag on your site, which is half the job — it does not
+Site Kit puts the Google tag on your site, which is half the job: it does not
 report which conversion happened. This plugin adds the other half. Leave
 "Load the Google tag" on its default setting and it will notice Site Kit and
 not add a second tag.
@@ -92,14 +93,14 @@ is sent anywhere else.
 
 The Google tag is loaded asynchronously, the way Google recommends. The
 plugin's own code is a few kilobytes: a small configuration block in the page
-head, and — only if you tick one of the tap triggers — one script at the foot
+head, and (only if you tick one of the tap triggers) one script at the foot
 of the page.
 
 = It is not counting my conversions. What now? =
 
 Three things are worth checking, in this order. First, that the conversion you
 picked in Google Ads is the same one whose ID and label you pasted. Second,
-that your thank-you page path matches exactly — `/thank-you` and
+that your thank-you page path matches exactly: `/thank-you` and
 `/thank-you-page` are different pages. Third, that a caching or optimisation
 plugin is not stripping inline scripts from your pages.
 
@@ -156,6 +157,10 @@ have.
 
 == Changelog ==
 
+= 1.3.2 =
+* Describes Admiral as software, matching meetadmiral.com, and drops the
+  dashes from the text. No change to tracking or settings.
+
 = 1.3.1 =
 * The settings screen uses Admiral's navy and orange: navy text and headings,
   orange only on buttons. Nothing else changes.
@@ -193,6 +198,9 @@ have.
   reporting on thank-you pages, phone taps, WhatsApp taps and Contact Form 7.
 
 == Upgrade Notice ==
+
+= 1.3.2 =
+Wording only. No change to tracking or settings.
 
 = 1.3.1 =
 Colour update for the settings screen. No settings change.
