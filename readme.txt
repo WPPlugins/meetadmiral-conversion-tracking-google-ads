@@ -4,7 +4,7 @@ Tags: google ads, conversion tracking, gtag, ppc
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -157,6 +157,12 @@ have.
 
 == Changelog ==
 
+= 1.3.3 =
+* Fixed: on a site where Google Tag Manager was the only Google tag, or where
+  "Load the Google tag" was set to Never and nothing else started the tag,
+  conversions were never reported. They are now. If you use the plugin beside
+  Tag Manager, please update.
+
 = 1.3.2 =
 * Describes Admiral as software, matching meetadmiral.com, and drops the
   dashes from the text. No change to tracking or settings.
@@ -198,6 +204,10 @@ have.
   reporting on thank-you pages, phone taps, WhatsApp taps and Contact Form 7.
 
 == Upgrade Notice ==
+
+= 1.3.3 =
+Fixes conversions that were not reported on sites using only Google Tag
+Manager. Please update if that is your site.
 
 = 1.3.2 =
 Wording only. No change to tracking or settings.

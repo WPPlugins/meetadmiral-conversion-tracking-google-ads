@@ -157,11 +157,13 @@ function admiral_ctga_head() {
 	);
 
 	$javascript = 'window.dataLayer=window.dataLayer||[];' .
-		'function gtag(){dataLayer.push(arguments);}';
+		'function gtag(){dataLayer.push(arguments);}' .
+		// Said even when somebody else loads the tag. With only Tag Manager on
+		// the page nobody else says it, and Google drops everything after it.
+		"gtag('js',new Date());";
 
 	if ( $config['load'] ) {
-		$javascript .= "gtag('js',new Date());" .
-			'gtag(' . admiral_ctga_js( 'config' ) . ',' .
+		$javascript .= 'gtag(' . admiral_ctga_js( 'config' ) . ',' .
 			admiral_ctga_js( $config['conversion_id'] ) . ');';
 	} elseif ( $config['other']['id'] !== $config['conversion_id'] ) {
 		// Somebody else's loader, but for a different Google Ads account. A
