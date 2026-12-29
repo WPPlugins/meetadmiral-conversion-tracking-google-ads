@@ -487,6 +487,15 @@
 	color: var(--adm-accent);
 }
 
+/* WordPress also prints the messages about these settings, and moves them in
+ * beside the heading. The page says each one itself, just below, so the second
+ * copy goes. Only the ones it repeats: core ids each message by its code, and
+ * a notice from another plugin stays where it is. */
+#wpbody-content #setting-error-settings_updated,
+#wpbody-content [id^="setting-error-admiral_ctga_"] {
+	display: none;
+}
+
 /* WordPress renders its own notices above .wrap content; these are the
    plugin's own, styled to match the cards rather than the admin chrome. */
 .admiral-ctga__notice {

@@ -172,7 +172,8 @@ function admiral_ctga_status_lines( $settings ) {
 	}
 
 	if ( empty( $settings['thank_you_paths'] ) && ! $settings['track_tel']
-		&& ! $settings['track_whatsapp'] && ! $settings['track_cf7'] ) {
+		&& ! $settings['track_whatsapp'] && ! $settings['track_cf7']
+		&& ! $settings['track_wsform'] ) {
 		$lines[] = array(
 			'warn',
 			__( 'No conversion can be reported yet, because nothing is set to trigger one. Add the page people land on after they get in touch, or tick one of the boxes.', 'meetadmiral-conversion-tracking-google-ads' ),
@@ -212,6 +213,9 @@ function admiral_ctga_trigger_lines( $settings ) {
 	}
 	if ( $settings['track_cf7'] ) {
 		$out[] = __( 'Somebody sends a Contact Form 7 form', 'meetadmiral-conversion-tracking-google-ads' );
+	}
+	if ( $settings['track_wsform'] ) {
+		$out[] = __( 'Somebody sends a form made with WS Form', 'meetadmiral-conversion-tracking-google-ads' );
 	}
 	return $out;
 }
@@ -414,6 +418,15 @@ function admiral_ctga_render_page() {
 									<span>
 										<?php echo esc_html__( 'Somebody sends a Contact Form 7 form', 'meetadmiral-conversion-tracking-google-ads' ); ?>
 										<small><?php echo esc_html__( 'Counted when the form reports that it sent, not when it is submitted.', 'meetadmiral-conversion-tracking-google-ads' ); ?></small>
+									</span>
+								</label>
+								<label class="admiral-ctga__check">
+									<input type="hidden" name="admiral_tag[track_wsform]" value="0" />
+									<input type="checkbox" name="admiral_tag[track_wsform]" value="1"
+										<?php checked( (bool) $settings['track_wsform'] ); ?> />
+									<span>
+										<?php echo esc_html__( 'Somebody sends a form made with WS Form', 'meetadmiral-conversion-tracking-google-ads' ); ?>
+										<small><?php echo esc_html__( 'Counted when WS Form accepts it. A refused answer is not counted.', 'meetadmiral-conversion-tracking-google-ads' ); ?></small>
 									</span>
 								</label>
 							</fieldset>

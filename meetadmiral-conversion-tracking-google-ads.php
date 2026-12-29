@@ -3,7 +3,7 @@
  * Plugin Name:       MeetAdmiral Conversion Tracking for Google Ads
  * Plugin URI:        https://meetadmiral.com/wordpress
  * Description:       Report Google Ads conversions from your WordPress site (thank-you pages, phone taps, WhatsApp taps and Contact Form 7) with no code. Built by the team behind Admiral.
- * Version:           1.3.3
+ * Version:           1.4.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            MeetAdmiral
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ADMIRAL_CTGA_VERSION', '1.3.3' );
+define( 'ADMIRAL_CTGA_VERSION', '1.4.0' );
 define( 'ADMIRAL_CTGA_FILE', __FILE__ );
 define( 'ADMIRAL_CTGA_OPTION', 'admiral_tag' );
 

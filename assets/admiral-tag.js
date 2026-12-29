@@ -1,5 +1,5 @@
 /**
- * Phone, WhatsApp and Contact Form 7 conversion triggers.
+ * Phone, WhatsApp, Contact Form 7 and WS Form conversion triggers.
  *
  * No dependencies, no build step. Reads the configuration the plugin printed
  * into the page head, and refuses to do anything without it.
@@ -53,5 +53,13 @@
 		document.addEventListener( 'wpcf7mailsent', function () {
 			fire( 'form' );
 		}, false );
+	}
+
+	// WS Form announces through jQuery, which it always loads, and says
+	// "submit-success" only once the server has accepted the form.
+	if ( config.triggers.wsform && window.jQuery ) {
+		window.jQuery( document ).on( 'wsf-submit-success', function () {
+			fire( 'form' );
+		} );
 	}
 }() );

@@ -2,13 +2,13 @@
 Contributors: 4ugusta
 Tags: google ads, conversion tracking, gtag, ppc
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.3
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Report Google Ads conversions from WordPress: thank-you pages, phone taps, WhatsApp taps and Contact Form 7. No code, no tag manager.
+Report Google Ads conversions from WordPress: thank-you pages, phone and WhatsApp taps, Contact Form 7, WS Form. No code, no tag manager.
 
 == Description ==
 
@@ -27,6 +27,8 @@ Most plugins do the first piece. This one does both.
 * Reports a conversion when somebody taps a phone number on your site.
 * Reports a conversion when somebody taps a WhatsApp link.
 * Reports a conversion when somebody sends a Contact Form 7 form.
+* Reports a conversion when somebody sends a form made with WS Form, once it says
+  the form was accepted.
 * Optionally tells search engines who the business is: its name, website,
   what it does and where, as structured data on your home page.
 
@@ -157,6 +159,12 @@ have.
 
 == Changelog ==
 
+= 1.4.0 =
+* New: count a conversion when somebody sends a form made with WS Form. It is off until
+  you tick it. The count is made when WS Form says the form was accepted, so
+  a form with a missing answer is not counted.
+* Fixed: "Settings saved" appeared twice on the settings screen.
+
 = 1.3.3 =
 * Fixed: on a site where Google Tag Manager was the only Google tag, or where
   "Load the Google tag" was set to Never and nothing else started the tag,
@@ -204,6 +212,9 @@ have.
   reporting on thank-you pages, phone taps, WhatsApp taps and Contact Form 7.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Adds WS Form. Nothing changes unless you tick the new box.
 
 = 1.3.3 =
 Fixes conversions that were not reported on sites using only Google Tag

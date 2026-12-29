@@ -108,7 +108,7 @@ function admiral_ctga_enqueue() {
 		wp_script_add_data( 'admiral-ctga-gtag', 'strategy', 'async' );
 	}
 
-	if ( $config['track_tel'] || $config['track_whatsapp'] || $config['track_cf7'] ) {
+	if ( $config['track_tel'] || $config['track_whatsapp'] || $config['track_cf7'] || $config['track_wsform'] ) {
 		wp_enqueue_script(
 			'admiral-ctga-triggers',
 			plugins_url( 'assets/admiral-tag.js', ADMIRAL_CTGA_FILE ),
@@ -153,6 +153,7 @@ function admiral_ctga_head() {
 			'tel'      => (bool) $config['track_tel'],
 			'whatsapp' => (bool) $config['track_whatsapp'],
 			'cf7'      => (bool) $config['track_cf7'],
+			'wsform'   => (bool) $config['track_wsform'],
 		),
 	);
 

@@ -29,6 +29,7 @@ function admiral_ctga_defaults() {
 		'track_tel'        => false,
 		'track_whatsapp'   => false,
 		'track_cf7'        => false,
+		'track_wsform'     => false,
 		'install_id'       => '',
 	);
 }
@@ -92,6 +93,7 @@ function admiral_ctga_schema() {
 			'track_tel'        => array( 'type' => 'boolean' ),
 			'track_whatsapp'   => array( 'type' => 'boolean' ),
 			'track_cf7'        => array( 'type' => 'boolean' ),
+			'track_wsform'     => array( 'type' => 'boolean' ),
 			'install_id'       => array( 'type' => 'string' ),
 		),
 		'additionalProperties' => false,
@@ -279,6 +281,12 @@ function admiral_ctga_sanitize( $value ) {
 	foreach ( array( 'track_tel', 'track_whatsapp', 'track_cf7' ) as $flag ) {
 		$out[ $flag ] = ! empty( $value[ $flag ] ) && 'false' !== $value[ $flag ];
 	}
+
+	// Newer than the tools that write these settings over the REST API. One
+	// that does not know the box leaves it out, and that must not untick it.
+	// The settings screen always says 0 or 1.
+	$wsform              = isset( $value['track_wsform'] ) ? $value['track_wsform'] : $current['track_wsform'];
+	$out['track_wsform'] = ! empty( $wsform ) && 'false' !== $wsform;
 
 	if ( isset( $value['install_id'] ) ) {
 		$out['install_id'] = substr(
